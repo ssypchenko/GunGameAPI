@@ -15,6 +15,7 @@ public interface IAPI
     event Action RestartEvent;
     public int GetMaxLevel();
     public int GetPlayerLevel(int slot);
+    public bool IsPlayerOnKnifeLevel(int slot);
     public int GetMaxCurrentLevel();
     public bool IsWarmupInProgress();
     public void RespawnPlayer(int slot);
