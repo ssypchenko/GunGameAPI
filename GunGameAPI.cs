@@ -9,6 +9,11 @@ public interface IAPI
     event Action<KillEventArgs> KillEvent;
     event Action<WinnerEventArgs> WinnerEvent;
     event Action<LevelChangeEventArgs> LevelChangeEvent;
+    event Action<LevelChangedEventArgs> LevelChangedEvent
+    {
+        add { }
+        remove { }
+    }
     event Action<PointChangeEventArgs> PointChangeEvent;
     event Action<WeaponFragEventArgs> WeaponFragEvent;
     event Action<RespawnPlayerEventArgs> RespawnPlayerEvent;
