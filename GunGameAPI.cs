@@ -21,6 +21,7 @@ public interface IAPI
     public int GetMaxLevel();
     public int GetPlayerLevel(int slot);
     public bool IsPlayerOnKnifeLevel(int slot);
+    public bool IsPlayerOnGrenadeLevel(int slot) => false;
     public int GetMaxCurrentLevel();
     public bool IsWarmupInProgress();
     public void RespawnPlayer(int slot);
