@@ -9,15 +9,24 @@ public interface IAPI
     event Action<KillEventArgs> KillEvent;
     event Action<WinnerEventArgs> WinnerEvent;
     event Action<LevelChangeEventArgs> LevelChangeEvent;
+    event Action<LevelChangedEventArgs> LevelChangedEvent
+    {
+        add { }
+        remove { }
+    }
     event Action<PointChangeEventArgs> PointChangeEvent;
     event Action<WeaponFragEventArgs> WeaponFragEvent;
-    event Action<RespawnPlayerEventArgs> RespawnPlayerEvent; 
+    event Action<RespawnPlayerEventArgs> RespawnPlayerEvent;
     event Action RestartEvent;
     public int GetMaxLevel();
     public int GetPlayerLevel(int slot);
+    public bool IsPlayerOnKnifeLevel(int slot);
+    public bool IsPlayerOnGrenadeLevel(int slot) => false;
     public int GetMaxCurrentLevel();
     public bool IsWarmupInProgress();
     public void RespawnPlayer(int slot);
+    public void AddPoints(int slot, int points);
+    public void Removelevels(int slot, int levels);
 }
 public class WinnerEventArgs : EventArgs
 {
@@ -36,12 +45,14 @@ public class KillEventArgs : EventArgs
     public int Victim { get; }
     public string Weapon { get; }
     public bool TeamKill { get; }
-    public KillEventArgs(int killer, int victim, string weapon, bool teamkill)
+    public bool Headshot { get; }
+    public KillEventArgs(int killer, int victim, string weapon, bool teamkill, bool headshot)
     {
         Killer = killer;
         Victim = victim;
         Weapon = weapon;
         TeamKill = teamkill;
+        Headshot = headshot;
         Result = true;
     }
 }
